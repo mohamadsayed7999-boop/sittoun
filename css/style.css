@@ -122,7 +122,7 @@ html{scroll-padding-top:150px}
 .site-crumbs a:hover{color:var(--ach);text-decoration:underline}
 .site-crumbs span{color:var(--mut)}
 .foot-main-links a{color:var(--green);font-weight:600}
-.to-top{position:fixed;inset-inline-end:14px;bottom:14px;z-index:4;background:var(--ac);color:var(--acfg);border:1px solid var(--ac);border-radius:30px;padding:9px 16px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);opacity:.94}
+.to-top{position:fixed;inset-inline-end:16px;bottom:16px;z-index:4;background:var(--ac);color:var(--acfg);border:1px solid var(--ac);border-radius:30px;padding:9px 16px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);opacity:.94}
 .to-top:hover{background:var(--ach);border-color:var(--ach)}
 .to-top:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-@media(max-width:760px){.to-top{inset-inline-end:10px;bottom:10px;padding:8px 13px;font-size:.72rem}}
+@media(max-width:760px){.to-top{inset-inline-end:18px;bottom:18px;padding:8px 13px;font-size:.72rem}}@media(max-width:480px){.to-top{inset-inline-end:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));padding:8px 14px;font-size:.75rem}.foot{padding-bottom:96px}}
