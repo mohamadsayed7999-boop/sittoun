@@ -111,3 +111,5 @@ html{scroll-padding-top:150px}
 .btn{background:var(--ac);color:#FFFFFF}
 .btn.alt{background:#FFFFFF;color:#14533D;border:1px solid #14533D}
 @media(prefers-color-scheme:dark){.top{background:#0E3B2E;border-bottom-color:#14533D}.btn.alt{background:transparent;color:#F7F4EC;border-color:#79c9b6}}
+
+@media(max-width:480px){.top .bar{gap:8px}.top .logo{font-size:1.15rem}.top nav{gap:0}.top nav a{min-width:0;padding:7px 4px;font-size:.72rem}}
