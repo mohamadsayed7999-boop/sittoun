@@ -113,3 +113,16 @@ html{scroll-padding-top:150px}
 @media(prefers-color-scheme:dark){.top{background:#0E3B2E;border-bottom-color:#14533D}.btn.alt{background:transparent;color:#F7F4EC;border-color:#79c9b6}}
 
 @media(max-width:480px){.top .bar{gap:8px}.top .logo{font-size:1.15rem}.top nav{gap:0}.top nav a{min-width:0;padding:7px 4px;font-size:.72rem}}
+
+
+/* مسار العودة لصفحات الخلاصات، روابط الفوتر الرئيسية، وزر العودة للأعلى */
+.site-crumbs{border-bottom:1px solid var(--bd);background:var(--soft);font-size:.8rem}
+.site-crumbs .wrap{display:flex;gap:10px;align-items:center;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.site-crumbs a{color:var(--ac);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.site-crumbs a:hover{color:var(--ach);text-decoration:underline}
+.site-crumbs span{color:var(--mut)}
+.foot-main-links a{color:var(--green);font-weight:600}
+.to-top{position:fixed;inset-inline-end:14px;bottom:14px;z-index:4;background:var(--ac);color:var(--acfg);border:1px solid var(--ac);border-radius:30px;padding:9px 16px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);opacity:.94}
+.to-top:hover{background:var(--ach);border-color:var(--ach)}
+.to-top:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(max-width:760px){.to-top{inset-inline-end:10px;bottom:10px;padding:8px 13px;font-size:.72rem}}

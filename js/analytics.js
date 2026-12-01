@@ -131,3 +131,91 @@ window.SITTOUN_ANALYTICS = Object.freeze({ measurementId: 'G-9J3NGKNGWL', debug:
     document.addEventListener('auxclick', track, { capture: true, passive: true });
   }
 })();
+
+
+/* ==== Site navigation helpers (light visitor-experience update) ====
+   analytics.js is the one script every page loads (including all 3538
+   summary pages), so these small shared helpers live here instead of
+   editing thousands of static files.
+   1) Summary pages: a clear path back to Home / Library / Free books.
+   2) Other pages: footer main links matching the approved top nav,
+      keeping every existing footer destination reachable.
+   3) Long pages: a calm back-to-top button that stays in the corner. */
+(() => {
+  'use strict';
+  if (window.__sittounSiteNav || !/^https?:$/.test(location.protocol)) return;
+  window.__sittounSiteNav = true;
+  const ready = fn => {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn, { once: true });
+    else fn();
+  };
+  const link = (prefix, href, text) => {
+    const a = document.createElement('a');
+    a.href = prefix + href;
+    a.textContent = text;
+    return a;
+  };
+  ready(() => {
+    const inSummary = /\/summaries\/[^/]+\.html$/.test(location.pathname);
+    const prefix = inSummary ? '../' : '';
+    if (inSummary && !document.querySelector('.site-crumbs')) {
+      const header = document.querySelector('header.top');
+      if (header) {
+        const bar = document.createElement('nav');
+        bar.className = 'site-crumbs';
+        bar.setAttribute('aria-label', 'مسار العودة');
+        const wrap = document.createElement('div');
+        wrap.className = 'wrap';
+        const sep = () => {
+          const s = document.createElement('span');
+          s.setAttribute('aria-hidden', 'true');
+          s.textContent = '‹';
+          return s;
+        };
+        wrap.append(
+          link(prefix, 'index.html', 'الرئيسية'), sep(),
+          link(prefix, 'library.html', 'المكتبة'), sep(),
+          link(prefix, 'free-books.html', 'مجاني')
+        );
+        bar.appendChild(wrap);
+        header.after(bar);
+      }
+    }
+    if (!inSummary) {
+      const foot = document.querySelector('footer.foot .wrap');
+      const linkLine = foot ? foot.querySelectorAll('p')[1] : null;
+      if (foot && linkLine && !foot.querySelector('.foot-main-links')) {
+        const build = (items, cls) => {
+          const p = document.createElement('p');
+          if (cls) p.className = cls;
+          items.forEach(([href, text], i) => {
+            if (i) p.appendChild(document.createTextNode(' · '));
+            p.appendChild(link('', href, text));
+          });
+          return p;
+        };
+        const main = build([
+          ['library.html', 'المكتبة'], ['free-books.html', 'مجاني'], ['index.html#summaries', 'الخلاصات'],
+          ['videos.html', 'فيديو'], ['tool.html', 'الأداة'], ['about.html', 'من نحن']
+        ], 'foot-main-links');
+        const legal = build([
+          ['privacy.html', 'الخصوصية'], ['terms.html', 'الشروط'], ['contact.html', 'تواصل']
+        ], 'foot-legal-links');
+        linkLine.replaceWith(main, legal);
+      }
+    }
+    if (!document.querySelector('.to-top')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'to-top';
+      btn.hidden = true;
+      btn.setAttribute('aria-label', 'العودة إلى أعلى الصفحة');
+      btn.textContent = '↑ الأعلى';
+      btn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.body.appendChild(btn);
+      const update = () => { btn.hidden = window.scrollY < 600; };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+  });
+})();
