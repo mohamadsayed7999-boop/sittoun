@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مساحتك للمذاكرة | ستّون</title>
+<meta name="description" content="مؤقّت تركيز، قائمة مهام، وجدول أسبوعي للمذاكرة داخل ستّون. كل شيء يعمل داخل متصفحك ويُحفظ على جهازك.">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; img-src &#x27;self&#x27; data: https://www.googletagmanager.com https://*.google-analytics.com; style-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://www.googletagmanager.com; base-uri &#x27;self&#x27;; connect-src &#x27;self&#x27; https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com">
+<meta name="theme-color" content="#c2410c">
+<meta property="og:title" content="مساحتك للمذاكرة | ستّون">
+<meta property="og:description" content="مؤقّت تركيز، قائمة مهام، وجدول أسبوعي للمذاكرة داخل ستّون.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ستّون">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://mohamadsayed7999-boop.github.io/sittoun/study.html">
+<meta property="og:url" content="https://mohamadsayed7999-boop.github.io/sittoun/study.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/planner.css?v=1">
+<script defer src="js/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">⏱ ستّون</a>
+    <nav aria-label="القائمة الرئيسية"><a href="library.html">المكتبة</a><a href="free-books.html">مجاني</a><a href="index.html#summaries">الخلاصات</a><a href="videos.html">فيديو</a><a href="tool.html">الأداة</a><a href="about.html">من نحن</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="prose wide">
+    <h1>مساحتك للمذاكرة</h1>
+    <p class="meta">مؤقّت للتركيز، مهام واضحة، وخطة للأسبوع. كل شيء يعمل داخل متصفحك ويُحفظ على جهازك، ولا يُرسل إلى أي جهة.</p>
+  </section>
+<section class="study-section" id="study">
+<div class="study-grid">
+<div class="study-panel">
+<span class="eyebrow">وقت لك، بعيداً عن المشتتات</span><h3>جلسة تركيز</h3>
+<div aria-label="الوقت المتبقي" class="focus-time" id="focus-time" role="timer">25:00</div>
+<label for="focus-duration">مدة الجلسة</label>
+<select class="auto" id="focus-duration"><option value="1">دقيقة للتجربة</option><option value="15">١٥ دقيقة</option><option selected="" value="25">٢٥ دقيقة</option><option value="45">٤٥ دقيقة</option><option value="60">٦٠ دقيقة</option><option value="90">٩٠ دقيقة</option><option value="custom">وقت مخصص</option></select>
+<label for="custom-minutes" hidden="" id="custom-minutes-wrap">الدقائق (١ إلى ٣٦٠)<input id="custom-minutes" inputmode="numeric" max="360" min="1" step="1" type="number" value="60"/></label><div class="alarm-options"><label><input checked="" id="focus-sound" type="checkbox"/> تنبيه صوتي عند الانتهاء</label><button class="planner-small" id="test-alarm" type="button">جرّب الصوت</button></div><div class="focus-alarm" hidden="" id="focus-alarm" role="alert"><strong>انتهى وقت التركيز. أحسنت!</strong><p>خذ استراحة قصيرة، ثم اختر خطوتك التالية.</p><button class="btn alt" id="dismiss-alarm" type="button">تم، شكراً</button></div><div class="row"><button class="btn" id="focus-toggle" type="button">ابدأ التركيز</button><button class="btn alt" id="focus-reset" type="button">إعادة ضبط</button></div>
+<p aria-live="polite" class="meta" id="focus-status">اختر مهمة واحدة، واترك الباقي لوقت آخر.</p>
+<p class="study-hint">جرّب الصوت قبل الجلسة وارفع صوت الوسائط. اترك الصفحة ظاهرة؛ لا نضمن التنبيه عند قفل الشاشة أو إيقاف المتصفح في الخلفية. لو ستقفل الشاشة، اضبط مؤقّت تطبيق الساعة بنفس المدة.</p>
+</div>
+<div class="study-panel">
+<span class="eyebrow">خطوة صغيرة اليوم</span><h3>قائمة إنجازك</h3>
+<form class="task-form" id="task-form"><label class="sr-only" for="task-input">مهمة جديدة</label><input autocomplete="off" id="task-input" maxlength="120" placeholder="مثلاً: أقرأ خلاصة وأطبّق فكرة منها" required=""/><button class="btn" type="submit">أضف</button></form>
+<p aria-live="polite" class="meta" id="task-progress"></p><ul class="task-list" id="task-list"></ul>
+<p class="study-hint" id="task-note">مهامك محفوظة على هذا المتصفح فقط، وليست متزامنة بين الأجهزة. لا تضف معلومات حساسة.</p>
+</div>
+</div>
+<section aria-labelledby="planner-title" class="planner" id="study-planner">
+<div class="planner-top"><div><span class="eyebrow">خطتك للأسبوع، في مكان واحد</span><h3 id="planner-title">جدول مذاكرتك</h3><p>حدّد وقتك، اختر مادتك، وابدأ بهدوء.</p></div><button class="btn" id="planner-add" type="button">+ أضف جلسة</button></div>
+<div class="planner-toolbar"><div aria-label="عرض الجدول" class="planner-views" role="group"><button aria-pressed="true" id="planner-day-view" type="button">يوم واحد</button><button aria-pressed="false" id="planner-week-view" type="button">الأسبوع كله</button></div><p class="meta" id="planner-summary"></p></div>
+<div aria-label="اختر يوم المذاكرة" class="day-tabs" id="planner-day-tabs" role="group"></div>
+<form class="planner-form" hidden="" id="planner-form"><h4 id="planner-form-title">خطّط لجلسة جديدة</h4><div class="planner-form-grid"><label class="planner-subject-field" for="planner-subject">المادة أو الهدف<input autocomplete="off" id="planner-subject" maxlength="80" placeholder="مثلاً: مراجعة قوانين الفيزياء" required=""/></label><label for="planner-day">اليوم<select id="planner-day"></select></label><label for="planner-start">من الساعة<input id="planner-start" required="" type="time"/></label><label for="planner-end">إلى الساعة<input id="planner-end" required="" type="time"/></label></div><label class="notes-label" for="planner-notes">ملاحظات الجلسة <span class="meta">(اختياري)</span><textarea id="planner-notes" maxlength="180" placeholder="الفصل الثالث + حل ١٠ مسائل"></textarea></label><div class="row"><button class="btn" id="planner-save" type="submit">أضف إلى جدولي</button><button class="btn alt" id="planner-cancel" type="button">إلغاء</button></div></form>
+<p aria-live="polite" class="planner-status" id="planner-status" role="status"></p><div id="planner-list"></div>
+<p class="planner-foot">جدول أسبوعي متكرر، محفوظ على هذا المتصفح فقط. لا توجد مزامنة أو تنبيهات خارج الصفحة. أضف استراحات بين الجلسات، ولا تضع معلومات حساسة.</p>
+</section>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>ستّون — خلاصة كل كتاب في ستين ثانية</p>
+    <p><a href="about.html">من نحن</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="contact.html">تواصل</a></p>
+  </div>
+</footer>
+<script src="js/app.js" defer></script>
+<script src="js/planner.js?v=1" defer></script>
+<script src="js/study.js?v=audio2" defer></script>
+</body>
+</html>
