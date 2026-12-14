@@ -32,7 +32,10 @@
       var r = data.items[i];
       if (state.type >= 0 && r[3] !== state.type) continue;
       if (state.cat >= 0 && r[2] !== state.cat) continue;
-      if (state.group && norm(r[1]) !== norm(state.group)) continue;
+      if (state.group) {
+        var gname = mode === 'categories' ? data.cats[r[2]] : r[1];
+        if (norm(gname) !== norm(state.group)) continue;
+      }
       if (q && norm(r[0] + ' ' + r[1]).indexOf(q) === -1) continue;
       out.push(r);
     }
@@ -96,10 +99,10 @@
   }
 
   function groups() {
-    var key = mode === 'authors' ? 1 : 2;
+    var isCat = mode === 'categories';
     var map = {};
     data.items.forEach(function (r) {
-      var name = r[key];
+      var name = isCat ? data.cats[r[2]] : r[1];
       if (!name) return;
       map[name] = (map[name] || 0) + 1;
     });
